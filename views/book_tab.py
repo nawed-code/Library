@@ -3,7 +3,6 @@ from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,
 from .book_management.add_book_window import AddBookWindow
 from .book_management.remove_book_window import RemoveBookWindow
 from .book_management.update_book_window import UpdateBookWindow
-from models.book import Book
 
 
 class BookTab(QWidget):
@@ -41,7 +40,7 @@ class BookTab(QWidget):
         taille =len(self.list_book)
         self.table.setRowCount(taille)
         for i in range(taille):
-            self.table.setItem(i, 0, QTableWidgetItem(f"{self.list_book[i].get_id()}"))
+            self.table.setItem(i, 0, QTableWidgetItem(f"{self.list_book[i].get_id()}")) #Les objets transportent avec eux leurs données et leurs méthodes.
             self.table.setItem(i, 1, QTableWidgetItem(self.list_book[i].get_title()))
             self.table.setItem(i, 2, QTableWidgetItem(self.list_book[i].get_author()))
             self.table.setItem(i, 3, QTableWidgetItem(self.list_book[i].get_category()))
@@ -69,8 +68,16 @@ class BookTab(QWidget):
         #           --------------  méthode pour les boutons -------------------
     
     def searche_book(self):
-        pass
-        
+        mot = self.searcheInput.text().strip()
+        for book in self.list_book:
+            if mot.lower() in book.get_title().lower():
+                self.table.setRowCount(1)
+                self.table.setItem(0, 0, QTableWidgetItem(f"{book.get_id()}")) 
+                self.table.setItem(0, 1, QTableWidgetItem(book.get_title()))
+                self.table.setItem(0, 2, QTableWidgetItem(book.get_author()))
+                self.table.setItem(0, 3, QTableWidgetItem(book.get_category()))
+                self.table.setItem(0, 4, QTableWidgetItem(f"{book.get_year()}"))
+                self.table.setItem(0, 5, QTableWidgetItem(f"{book.is_available()}"))
 
     def add_book(self):                                     #ajoute book
         self.add_book_window = AddBookWindow(self.library)
