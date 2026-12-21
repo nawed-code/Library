@@ -1,9 +1,13 @@
 from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox
+from PySide6.QtCore import Signal
 from models.book import Book
 
 
 
 class AddBookWindow(QWidget):
+
+    #signal
+    book_added = Signal()
 
     def __init__(self,library):
         super().__init__()
@@ -59,4 +63,5 @@ class AddBookWindow(QWidget):
         #print("apres :", len(self.library.list_books()))
         self.library.save()
         print("Book added successfully")
+        self.book_added.emit()  # envoie le signal 
         self.close()

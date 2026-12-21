@@ -3,11 +3,7 @@ from .book_tab import BookTab
 from .loan_tab import LoanTab
 from .user_tab import UserTab
 from .home_tab import HomeTab
-from .add_book_window import AddBookWindow
-from .remove_book_window import RemoveBookWindow
-from .borrow_book_window import BorrowBookWindow 
-from .update_book_window import UpdateBookWindow
-from .return_book_window import ReturnBookWindow
+
 class MainWindow(QWidget):
 
     def __init__(self,library):
@@ -18,77 +14,30 @@ class MainWindow(QWidget):
         self.library = library
 
                                             # -----------  partie onglets -----------
-        home = HomeTab(self.library)
-        books = BookTab(self.library)
-        users = UserTab(self.library)
-        loans = LoanTab(self.library)
+        self.home = HomeTab(self.library)
+        self.books = BookTab(self.library)
+        self.users = UserTab(self.library)
+        self.loans = LoanTab(self.library)
 
-        main_layout= QVBoxLayout()          #contenaire 
-        tabs = QTabWidget()                 #onglet 
-        tabs.addTab(home,"Home")
-        tabs.addTab(books,"Book")
-        tabs.addTab(users,"User")
-        tabs.addTab(loans,"Loan")
+        main_layout= QVBoxLayout()          #container 
+        self.tabs = QTabWidget()                 #onglet 
+        self.tabs.addTab(self.home,"Home")
+        self.tabs.addTab(self.books,"Book")
+        self.tabs.addTab(self.users,"User")
+        self.tabs.addTab(self.loans,"Loan")
 
-        main_layout.addWidget(tabs) 
+        main_layout.addWidget(self.tabs) 
 
-        self.status_label = QLabel("Status : ")         #status 
+        self.status_label = QLabel("Status : Ready")         #status 
         main_layout.addWidget(self.status_label)
         self.setLayout(main_layout)
+        self.books.book_signal.connect(self.set_status)
 
-
-        # ----------  ancienne partie ----------
-        """
-        addButton = QPushButton("Add Book", self)
-        deleteButton = QPushButton("Delete Book",self)
-        borrowButton = QPushButton("Borrow",self)
-        updateButton = QPushButton("Update",self)
-        returnButton = QPushButton("Return",self)
-
-        layoutH = QHBoxLayout()
-        layoutH.addWidget(addButton)
-        layoutH.addWidget(deleteButton)
-        layoutH.addWidget(borrowButton)
-        layoutH.addWidget(updateButton)
-        layoutH.addWidget(returnButton)
-        self.setLayout(layoutH)
-
-        addButton.clicked.connect(self.add_book)
-        deleteButton.clicked.connect(self.remove_book)
-        borrowButton.clicked.connect(self.borrow_book)
-        updateButton.clicked.connect(self.update_book)
-        returnButton.clicked.connect(self.return_book)
-
-        #           --------------  méthode pour les boutons -------------------
-    
-    def add_book(self):                                     #ajoute book
-        self.add_book_window = AddBookWindow(self.library)
-        self.add_book_window.show()
-        
-
-    def remove_book(self):                                  #remove book
-        self.remove_book_window = RemoveBookWindow(self.library)
-        self.remove_book_window.show()
-
-    def borrow_book(self):
-        self.borrow_book_window = BorrowBookWindow(self.library)
-        self.borrow_book_window.show()
-        #print("borrow clicked")
-
-    def update_book(self):
-        self.update_book_window = UpdateBookWindow(self.library)
-        self.update_book_window.show()
-        #print("update clicked")
-    
-    def return_book(self):
-        pass
-        
-        self.return_book_window = ReturnBookWindow(self.library)
-        self.return_book_window.show()
-        #print("return clicked")
-        """
-
-    
-        
-
-        
+                                                            #set status
+    def set_status(self,message):
+        messages = {
+            "add": "Status : Book added successfully",
+            "removed": "Status : Book removed successfully",
+            "updated": "Status : Book updated successfully",
+        }
+        self.status_label.setText(messages.get(message.strip(), "Status : Ready"))
