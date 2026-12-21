@@ -7,6 +7,7 @@ from .book_management.update_book_window import UpdateBookWindow
 
 class BookTab(QWidget):
 
+
     def __init__(self,library):
         super().__init__()
 
@@ -36,18 +37,9 @@ class BookTab(QWidget):
         self.table = QTableWidget()
         self.table.setColumnCount(6)
         self.table.setHorizontalHeaderLabels(["ID","Title","Author", "Category","Year","Available"])
-        self.list_book = self.library.list_books()
-        taille =len(self.list_book)
-        self.table.setRowCount(taille)
-        for i in range(taille):
-            self.table.setItem(i, 0, QTableWidgetItem(f"{self.list_book[i].get_id()}")) #Les objets transportent avec eux leurs données et leurs méthodes.
-            self.table.setItem(i, 1, QTableWidgetItem(self.list_book[i].get_title()))
-            self.table.setItem(i, 2, QTableWidgetItem(self.list_book[i].get_author()))
-            self.table.setItem(i, 3, QTableWidgetItem(self.list_book[i].get_category()))
-            self.table.setItem(i, 4, QTableWidgetItem(f"{self.list_book[i].get_year()}"))
-            self.table.setItem(i, 5, QTableWidgetItem(f"{self.list_book[i].is_available()}"))
-        layout_principale.addWidget(self.table)   # ajoute la table 
-
+        layout_principale.addWidget(self.table)   # ajoute la table
+        self.load_book()
+        
         #   @@@@@@@@@@@@@@@@@@       container     @@@@@@@@@@@@@@@@@@@@@@
 
         layoutH.addWidget(addButton)
@@ -69,29 +61,47 @@ class BookTab(QWidget):
     
     def searche_book(self):
         mot = self.searcheInput.text().strip()
-        for book in self.list_book:
+        if mot =="":
+            self.load_book()
+            return 
+        listBook=[]
+        for book in self.library.list_books():
             if mot.lower() in book.get_title().lower():
-                self.table.setRowCount(1)
-                self.table.setItem(0, 0, QTableWidgetItem(f"{book.get_id()}")) 
-                self.table.setItem(0, 1, QTableWidgetItem(book.get_title()))
-                self.table.setItem(0, 2, QTableWidgetItem(book.get_author()))
-                self.table.setItem(0, 3, QTableWidgetItem(book.get_category()))
-                self.table.setItem(0, 4, QTableWidgetItem(f"{book.get_year()}"))
-                self.table.setItem(0, 5, QTableWidgetItem(f"{book.is_available()}"))
+                listBook.append(book)
+        self.affiche_books(listBook)
 
+        
     def add_book(self):                                     #ajoute book
         self.add_book_window = AddBookWindow(self.library)
+        self.load_book()
         self.add_book_window.show()
         
 
     def remove_book(self):                                  #remove book
         self.remove_book_window = RemoveBookWindow(self.library)
+        self.load_book()
         self.remove_book_window.show()
     
     def update_book(self):
         self.update_book_window = UpdateBookWindow(self.library)
+        self.load_book()
         self.update_book_window.show()
         #print("update clicked")
-   
+    
+    def load_book(self):
+        self.list_book = self.library.list_books()
+        self.affiche_books(self.list_book)
+        
+    def affiche_books(self,listBook):
+        self.list_book = listBook
+        self.table.setRowCount(len(self.list_book))
+        for i in range(len(self.list_book)):
+            self.table.setItem(i, 0, QTableWidgetItem(f"{self.list_book[i].get_id()}")) #Les objets transportent avec eux leurs données et leurs méthodes.
+            self.table.setItem(i, 1, QTableWidgetItem(self.list_book[i].get_title()))
+            self.table.setItem(i, 2, QTableWidgetItem(self.list_book[i].get_author()))
+            self.table.setItem(i, 3, QTableWidgetItem(self.list_book[i].get_category()))
+            self.table.setItem(i, 4, QTableWidgetItem(f"{self.list_book[i].get_year()}"))
+            self.table.setItem(i, 5, QTableWidgetItem(f"{self.list_book[i].is_available()}"))
+
 
         
