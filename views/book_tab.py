@@ -1,5 +1,6 @@
 
 from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox,QHBoxLayout,QTableWidget,QTableWidgetItem
+from PySide6.QtCore import Signal
 from .book_management.add_book_window import AddBookWindow
 from .book_management.remove_book_window import RemoveBookWindow
 from .book_management.update_book_window import UpdateBookWindow
@@ -7,6 +8,8 @@ from .book_management.update_book_window import UpdateBookWindow
 
 class BookTab(QWidget):
 
+    #signal 
+    book_signal = Signal(str)
 
     def __init__(self,library):
         super().__init__()
@@ -70,28 +73,43 @@ class BookTab(QWidget):
                 listBook.append(book)
         self.affiche_books(listBook)
 
-        
+
     def add_book(self):                                     #ajoute book
         self.add_book_window = AddBookWindow(self.library)
-        self.load_book()
+        self.add_book_window.book_added.connect(self.on_book_added)   # recoire le signla  
         self.add_book_window.show()
         
 
     def remove_book(self):                                  #remove book
         self.remove_book_window = RemoveBookWindow(self.library)
-        self.load_book()
+        self.remove_book_window.book_removed.connect(self.on_book_removed) # capture du signal 
         self.remove_book_window.show()
     
+                                                # update_book 
     def update_book(self):
         self.update_book_window = UpdateBookWindow(self.library)
-        self.load_book()
+        self.update_book_window.book_updated.connect(self.on_book_updated)
         self.update_book_window.show()
         #print("update clicked")
     
+    def on_book_added(self):
+        self.load_book()
+        self.book_signal.emit("add")
+
+    def on_book_removed(self):
+        self.load_book()
+        self.book_signal.emit("removed")
+
+    def on_book_updated(self):
+        self.load_book()
+        self.book_signal.emit("updated")
+
+                                        #load book
     def load_book(self):
         self.list_book = self.library.list_books()
         self.affiche_books(self.list_book)
         
+                                        #affiche books
     def affiche_books(self,listBook):
         self.list_book = listBook
         self.table.setRowCount(len(self.list_book))
@@ -103,5 +121,5 @@ class BookTab(QWidget):
             self.table.setItem(i, 4, QTableWidgetItem(f"{self.list_book[i].get_year()}"))
             self.table.setItem(i, 5, QTableWidgetItem(f"{self.list_book[i].is_available()}"))
 
-
+    
         
