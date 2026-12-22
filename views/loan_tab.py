@@ -1,8 +1,12 @@
 from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox,QHBoxLayout,QTableWidget,QTableWidgetItem
+from PySide6.QtCore import Signal
 from .loan_management.borrow_book_window import BorrowBookWindow
 from .loan_management.return_book_window import ReturnBookWindow
 
 class LoanTab(QWidget):
+
+    #signal
+    loan_signal = Signal(str)
 
     def __init__(self,library):
         super().__init__()
@@ -68,36 +72,26 @@ class LoanTab(QWidget):
 
 
     def borrow_book(self):                                     #ajoute book
-        self.add_book_window = BorrowBookWindow(self.library)
-        #self.add_book_window.book_added.connect(self.on_book_added)   # recoire le signla  
-        self.add_book_window.show()
+        self.borrow_book_window = BorrowBookWindow(self.library)
+        self.borrow_book_window.book_borrowed.connect(self.on_book_borrowed)   # recoire le signla  
+        self.borrow_book_window.show()
         
 
     def return_book(self):                                  #remove book
-        self.remove_book_window = ReturnBookWindow(self.library)
-        #self.remove_book_window.book_removed.connect(self.on_book_removed) # capture du signal 
-        self.remove_book_window.show()
+        self.return_book_window = ReturnBookWindow(self.library)
+        self.return_book_window.book_returned.connect(self.on_book_returned) # capture du signal 
+        self.return_book_window.show()
     
-    """                                          # update_book 
-    def update_book(self):
-        self.update_book_window = UpdateBookWindow(self.library)
-        self.update_book_window.book_updated.connect(self.on_book_updated)
-        self.update_book_window.show()
-        #print("update clicked")
-    
-    def on_book_added(self):
-        self.load_book()
-        self.book_signal.emit("add")
 
-    def on_book_removed(self):
-        self.load_book()
-        self.book_signal.emit("removed")
+    def on_book_borrowed(self):
+        self.load_loan()
+        self.loan_signal.emit("borrowed")
 
-    def on_book_updated(self):
-        self.load_book()
-        self.book_signal.emit("updated")
+    def on_book_returned(self):
+        self.load_loan()
+        self.loan_signal.emit("returned")
 
-    """                                  #load book
+                                        #load book
     def load_loan(self):
         self.list_loans = self.library.list_loans()
         self.affiche_loans(self.list_loans)
@@ -113,8 +107,8 @@ class LoanTab(QWidget):
             self.table.setItem(i, 3, QTableWidgetItem(f"{self.list_loans[i].get_book().get_id()}"))
             self.table.setItem(i, 4, QTableWidgetItem(f"{self.list_loans[i].get_borrowed_date()}"))
             self.table.setItem(i, 5, QTableWidgetItem(f"{self.list_loans[i].get_return_date()}"))
-            self.table.setItem(i, 6, QTableWidgetItem(f"{self.list_loans[i].get_due_date}"))
-            self.table.setItem(i, 7, QTableWidgetItem(f"{self.list_loans[i].is_late}"))
+            self.table.setItem(i, 6, QTableWidgetItem(f"{self.list_loans[i].get_due_date()}"))
+            self.table.setItem(i, 7, QTableWidgetItem(f"{self.list_loans[i].is_late()}"))
 
     
         
