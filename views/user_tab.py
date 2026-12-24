@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox,QHBoxLayout,QTableWidgetItem,QTableWidget
+from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox,QHBoxLayout,QTableWidgetItem,QTableWidget,QHeaderView
 
 
 class UserTab(QWidget):
@@ -36,18 +36,23 @@ class UserTab(QWidget):
         self.layoutPrincipal.addLayout(self.layoutSearche)
 
         #buttons 
-        self.btChangeName = QPushButton("Change name",self)
-        self.btChangeLastName = QPushButton("Change Lastname",self)
-        self.btChangeEmail = QPushButton("Change Email")
+        self.btDeleteUser = QPushButton("Delete user",self)
+        self.btUpdatUser = QPushButton("Update user")
+        self.btAddUser = QPushButton("Add user",self)
 
-        self.layoutBoutons.addWidget(self.btChangeName)
-        self.layoutBoutons.addWidget(self.btChangeLastName)
-        self.layoutBoutons.addWidget(self.btChangeEmail)
+        self.layoutBoutons.addWidget(self.btAddUser)
+        self.layoutBoutons.addWidget(self.btDeleteUser)
+        self.layoutBoutons.addWidget(self.btUpdatUser)
 
         self.layoutPrincipal.addLayout(self.layoutBoutons)
 
         #ajout à la page tous les layouts 
         self.setLayout(self.layoutPrincipal)
+
+        #buttons et méthodes 
+        self.buttonSearche.clicked.connect(self.searche_user)
+        self.buttonRefresh.clicked.connect(self.load_users)
+        
 
 
                             # --------------  méthodes ---------------
@@ -56,6 +61,8 @@ class UserTab(QWidget):
     def affiche_users(self,users):
         listUser = users
         self.table.setRowCount(len(listUser))
+        header = self.table.horizontalHeader()      #pour grandir la 3 ème colonne selon la taille de la fenêtre
+        header.setSectionResizeMode(3, QHeaderView.Stretch)
         for i in range(len(listUser)):
             self.table.setItem(i,0,QTableWidgetItem(f"{listUser[i].get_id()}"))
             self.table.setItem(i,1,QTableWidgetItem(f"{listUser[i].get_name()}"))
@@ -67,4 +74,16 @@ class UserTab(QWidget):
         users = self.library.list_users()
         self.affiche_users(users)
 
+    #searche user
+    def searche_user(self):
+        value = self.searcheInput.text().strip()
+        if value =="":
+            self.load_users()
+            return 
+        list_user = []
+        for u in self.library.list_users():
+            if value.lower() in u.get_name().lower():
+                list_user.append(u)
+
+        self.affiche_users(list_user)
 
