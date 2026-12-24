@@ -106,7 +106,9 @@ class UserTab(QWidget):
 
     #update user window
     def update_user_window(self):
-        print("update user ")
+        self.update_user = UpdateUserWindow(self.library)
+        self.update_user.show()
+        self.update_user.user_updated.connect(self.one_user_updated)
 
     #on user added
     def on_user_added(self):
@@ -117,3 +119,8 @@ class UserTab(QWidget):
     def one_user_removed(self):
         self.load_users()
         self.user_signal.emit("userRemoved")
+
+    #one user updated
+    def one_user_updated(self):
+        self.load_users()
+        self.user_signal.emit("userUpdated")
