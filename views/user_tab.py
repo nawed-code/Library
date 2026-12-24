@@ -99,7 +99,9 @@ class UserTab(QWidget):
     
     #delete user window
     def delete_user_window(self):
-        print("delet user ")
+        self.remove_user = RemoveUserWindow(self.library)
+        self.remove_user.show()
+        self.remove_user.user_removed.connect(self.one_user_removed)
 
 
     #update user window
@@ -110,3 +112,8 @@ class UserTab(QWidget):
     def on_user_added(self):
         self.load_users()
         self.user_signal.emit("userAdded")
+
+    #one user removed
+    def one_user_removed(self):
+        self.load_users()
+        self.user_signal.emit("userRemoved")
