@@ -31,7 +31,10 @@ class MainWindow(QWidget):
         self.status_label = QLabel("Status : Ready")         #status 
         main_layout.addWidget(self.status_label)
         self.setLayout(main_layout)
-        self.books.book_signal.connect(self.set_status)
+
+        self.books.book_signal.connect(self.set_status)     #capter les signaux 
+        self.loans.loan_signal.connect(self.set_status)
+        self.users.user_signal.connect(self.set_status)
 
                                                             #set status
     def set_status(self,message):
@@ -39,5 +42,10 @@ class MainWindow(QWidget):
             "add": "Status : Book added successfully",
             "removed": "Status : Book removed successfully",
             "updated": "Status : Book updated successfully",
+            "borrowed": "Status : Book borrowed successfully",
+            "returned": "Status : Book returned successfully",
+            "userAdded": "Status : User added successfully",
+            "userRemoved": "Status : User removed successfully",
+            "userUpdated": "Status : User updated successfully"
         }
         self.status_label.setText(messages.get(message.strip(), "Status : Ready"))
