@@ -56,7 +56,7 @@ class Library:
             return False
         self.__books.remove(book)
         return True
-
+    
     def update_book(
         self,
         book_id: int,
@@ -122,6 +122,50 @@ class Library:
             return False
         self.__users.append(user)
         return True 
+    
+
+    def remove_user(self, user_id: int) -> bool:
+        """
+        Remove a user from the library.
+        Args:
+            user_id (int): The unique identifier of the user.
+        Returns:
+            bool: True if the user was successfully removed,
+            False otherwise.
+        """
+        user = self.find_user(user_id)
+        if user is None:
+            return False
+        self.__users.remove(user)
+        return True
+    
+    def update_user(
+        self,
+        user_id: int,
+        name: str,
+        lastName: str,
+        email: str,
+    ) -> bool:
+        """
+        Update the information of an existing user.
+
+        Args:
+            user_id (int): The unique identifier of the user.
+            name (str): The new name.
+            lastName (str): The new lastName.
+            email (str): The new email adress.
+
+        Returns:
+            bool: True if the user was successfully updated,
+            False otherwise.
+        """
+        user = self.find_user(user_id)
+        if user is None :
+            return False
+        user.set_name(name)
+        user.set_last_name(lastName)
+        user.set_email(email)
+        return True
 
     def find_user(self, user_id: int) -> User | None:
         """
@@ -194,7 +238,7 @@ class Library:
         if book is None :
             return False
         for loan in self.__loans:
-            if loan.get_user().get_id() == user_id and loan.get_book().get_id()==book_id:
+            if loan.get_user().get_id() == user_id and loan.get_book().get_id()==book_id and not loan.is_returned():
                 loan.return_book()
                 book.change_availability()
                 user.retourner(book)
@@ -269,3 +313,14 @@ class Library:
                 loan = Loan(borrowing_date,return_date,user,book)
                 self.__loans.append(loan)
     
+    def next_book_id(self):
+        if len(self.__books) == 0:
+            return 1
+
+        return max(book.get_id() for book in self.__books) + 1
+    
+    def next_user_id(self):
+        if len(self.__users) == 0:
+            return 1
+
+        return max(u.get_id() for u in self.__users) + 1
