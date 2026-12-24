@@ -1,7 +1,12 @@
 from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox,QHBoxLayout,QTableWidgetItem,QTableWidget,QHeaderView
-
+from .user_management.add_user_window import AddUserWindow
+from .user_management.remove_user_window import RemoveUserWindow
+from .user_management.update_user_window import UpdateUserWindow
+from PySide6.QtCore import Signal
 
 class UserTab(QWidget):
+
+    user_signal = Signal(str)
 
     def __init__(self,library):
         super().__init__()
@@ -52,9 +57,9 @@ class UserTab(QWidget):
         #buttons et méthodes 
         self.buttonSearche.clicked.connect(self.searche_user)
         self.buttonRefresh.clicked.connect(self.load_users)
-        
-
-
+        self.btAddUser.clicked.connect(self.add_user_window)
+        self.btDeleteUser.clicked.connect(self.delete_user_window)
+        self.btUpdatUser.clicked.connect(self.update_user_window)
                             # --------------  méthodes ---------------
 
     #affiche users
@@ -84,6 +89,24 @@ class UserTab(QWidget):
         for u in self.library.list_users():
             if value.lower() in u.get_name().lower():
                 list_user.append(u)
-
         self.affiche_users(list_user)
 
+    #add user window
+    def add_user_window(self):
+        self.user_Window = AddUserWindow(self.library)
+        self.user_Window.show()
+        self.user_Window.user_added.connect(self.on_user_added)
+    
+    #delete user window
+    def delete_user_window(self):
+        print("delet user ")
+
+
+    #update user window
+    def update_user_window(self):
+        print("update user ")
+
+    #on user added
+    def on_user_added(self):
+        self.load_users()
+        self.user_signal.emit("userAdded")
