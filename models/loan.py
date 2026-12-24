@@ -81,6 +81,14 @@ class Loan:
         """Mark the loan as returned."""
         self.__returnDate = datetime.now()
 
+    def is_returned(self):
+        """Check the date of return 
+        Returns:
+            bool: true if the return date is not empty
+                false otherwise .
+        """
+        return self.__returnDate is not None
+
     def to_dict(self) -> dict:
         """
         Convert the loan into a dictionary.
