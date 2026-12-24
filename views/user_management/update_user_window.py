@@ -1,6 +1,8 @@
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QLineEdit,QPushButton
-
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QLineEdit,QPushButton,QMessageBox
+from PySide6.QtCore import Signal
 class UpdateUserWindow(QWidget):
+
+    user_updated = Signal()
 
     def __init__(self, library):
         super().__init__()
@@ -44,4 +46,32 @@ class UpdateUserWindow(QWidget):
 
         self.setLayout(self.layout_principal)
 
+        #button et méthode
+        self.buttonUpdate.clicked.connect(self.update_user)
 
+    def update_user(self):
+        try:
+            id = int(self.idInput.text().strip())
+        except ValueError:
+            QMessageBox.warning(self,"Error","Id must be a number")
+            return 
+        name = self.nameInput.text().strip()
+        lastName = self.lastNameInput.text().strip()
+        email = self.emailInput.text().strip()
+        if name=="" or lastName=="" or email =="":
+            QMessageBox.warning(self,"Error","All the blanks must be filled in")
+            return 
+        if '@' not in email :
+            QMessageBox.warning(self,"Error","Email adress invalide")
+            return
+        if self.library.update_user(id,name,lastName,email) is not True:
+            QMessageBox.warning(self,"Error","We could not update the user")
+            return
+        self.library.save()
+        self.user_updated.emit()
+        self.close()
+
+
+
+
+        
