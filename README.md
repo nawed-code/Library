@@ -51,85 +51,9 @@ The project focuses on clean architecture, data management, and the implementati
 ## Architecture
 
 The project follows an object-oriented design:
-library-management/
-├── data
-│   └── library.json
-├── images
-│   ├── book.png
-│   ├── home.png
-│   ├── loan.png
-│   └── user.png
-├── main.py
-├── models
-│   ├── __init__.py
-│   ├── __pycache__
-│   │   ├── __init__.cpython-313.pyc
-│   │   ├── book.cpython-313.pyc
-│   │   ├── librarian.cpython-313.pyc
-│   │   ├── library.cpython-313.pyc
-│   │   ├── loan.cpython-313.pyc
-│   │   ├── person.cpython-313.pyc
-│   │   └── user.cpython-313.pyc
-│   ├── book.py
-│   ├── librarian.py
-│   ├── library.py
-│   ├── loan.py
-│   ├── person.py
-│   └── user.py
-├── README.md
-├── resources
-│   ├── bookwall.jpg
-│   └── humain_book.jpg
-├── UML.pdf
-└── views
-    ├── __init__.py
-    ├── __pycache__
-    │   ├── __init__.cpython-313.pyc
-    │   ├── add_book_window.cpython-313.pyc
-    │   ├── book_tab.cpython-313.pyc
-    │   ├── book_window.cpython-313.pyc
-    │   ├── borrow_book_window.cpython-313.pyc
-    │   ├── home_tab.cpython-313.pyc
-    │   ├── loan_tab.cpython-313.pyc
-    │   ├── main_window.cpython-313.pyc
-    │   ├── remove_book_window.cpython-313.pyc
-    │   ├── return_book_window.cpython-313.pyc
-    │   ├── update_book_window.cpython-313.pyc
-    │   └── user_tab.cpython-313.pyc
-    ├── book_management
-    │   ├── __init__.py
-    │   ├── __pycache__
-    │   │   ├── __init__.cpython-313.pyc
-    │   │   ├── add_book_window.cpython-313.pyc
-    │   │   ├── remove_book_window.cpython-313.pyc
-    │   │   └── update_book_window.cpython-313.pyc
-    │   ├── add_book_window.py
-    │   ├── remove_book_window.py
-    │   └── update_book_window.py
-    ├── book_tab.py
-    ├── home_tab.py
-    ├── loan_management
-    │   ├── __init__.py
-    │   ├── __pycache__
-    │   │   ├── __init__.cpython-313.pyc
-    │   │   ├── borrow_book_window.cpython-313.pyc
-    │   │   └── return_book_window.cpython-313.pyc
-    │   ├── borrow_book_window.py
-    │   └── return_book_window.py
-    ├── loan_tab.py
-    ├── main_window.py
-    ├── user_management
-    │   ├── __init__.py
-    │   ├── __pycache__
-    │   │   ├── __init__.cpython-313.pyc
-    │   │   ├── add_user_window.cpython-313.pyc
-    │   │   ├── remove_user_window.cpython-313.pyc
-    │   │   └── update_user_window.cpython-313.pyc
-    │   ├── add_user_window.py
-    │   ├── remove_user_window.py
-    │   └── update_user_window.py
-    └── user_tab.py
 
+![design 1](images/d1.png)
+![design 2](images/d2.png)
 
 
 ## Technologies
