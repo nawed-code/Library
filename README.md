@@ -51,8 +51,9 @@ The project focuses on clean architecture, data management, and the implementati
 ## Architecture
 
 The project follows an object-oriented design:
-
+##design 1
 ![design 1](images/d1.png)
+##desing 2
 ![design 2](images/d2.png)
 
 
