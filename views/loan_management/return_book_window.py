@@ -1,22 +1,25 @@
 from PySide6.QtWidgets import QWidget, QLineEdit,QVBoxLayout,QLabel,QPushButton,QMessageBox
+from PySide6.QtCore import Signal
 
-class BorrowBookWindow(QWidget):
+class ReturnBookWindow(QWidget):
+
+    book_returned = Signal()
 
     def __init__(self,library):
         super().__init__()
-        self.library = library
 
-        self.setWindowTitle("Borrow a book")
+        self.library = library
+        self.setWindowTitle("Return a book")
         self.resize(300,200)
 
         user_id_label = QLabel("User id :")
-        self.user_id_input = QLineEdit()
-
         book_id_label = QLabel("Book id :")
+
+        self.user_id_input = QLineEdit()
         self.book_id_input = QLineEdit()
 
-        button = QPushButton("Borrow",self)
-        button.clicked.connect(self.borrow_book)
+        button = QPushButton("Return",self)
+        button.clicked.connect(self.return_book)
 
         layout = QVBoxLayout()
         layout.addWidget(user_id_label)
@@ -26,19 +29,21 @@ class BorrowBookWindow(QWidget):
         layout.addWidget(button)
 
         self.setLayout(layout)
-        
 
-    def borrow_book(self):
+
+    def return_book(self):
         try:
             user_id = int(self.user_id_input.text())
             book_id = int(self.book_id_input.text())
+
         except ValueError:
-            QMessageBox.warning(self,"Error","The  id should be a number")
-            print("The id must be a number")
-            return
-        if self.library.borrow_book(user_id,book_id):
+            QMessageBox.warning(self,"Error","The id must be a number")
+
+        if self.library.return_book(user_id,book_id):
             self.library.save()
-            print("Book borrowed successfully ")
+            print("Book returned successfully")
+            self.book_returned.emit()
             self.close()
         else:
-            QMessageBox.warning(self,"Error","Please check the id or availability of the book")
+            QMessageBox.warning(self,"Error","Please check the id or person who borrowed the book")
+            return

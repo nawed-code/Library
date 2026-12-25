@@ -26,10 +26,12 @@ class BookTab(QWidget):
         searcheLabel = QLabel("Searche : ")
         self.searcheInput = QLineEdit()
         searcheButton = QPushButton("Searche",self)
+        refresheButton = QPushButton("Refreshe",self)
 
         layout_searche.addWidget(searcheLabel)
         layout_searche.addWidget(self.searcheInput)
         layout_searche.addWidget(searcheButton)
+        layout_searche.addWidget(refresheButton)
 
         #   @@@@@@@@@@@@@@@@@@      buttons     @@@@@@@@@@@@@@@@@@@@@@
         addButton = QPushButton("Add Book", self)
@@ -59,6 +61,7 @@ class BookTab(QWidget):
         addButton.clicked.connect(self.add_book)
         deleteButton.clicked.connect(self.remove_book)
         updateButton.clicked.connect(self.update_book)
+        refresheButton.clicked.connect(self.load_book)
 
         #           --------------  méthode pour les boutons -------------------
     

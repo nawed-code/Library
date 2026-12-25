@@ -11,48 +11,272 @@
             "last_name": "Martin",
             "name": "Alice",
             "email": "alice@gmail.com"
+        },
+        {
+            "id": 3,
+            "last_name": "Marinesse",
+            "name": "Alice",
+            "email": "martiness@gmail.com"
+        },
+        {
+            "id": 6,
+            "last_name": "Mohammadi",
+            "name": "Zia",
+            "email": "zia@gmail.com"
+        },
+        {
+            "id": 8,
+            "last_name": "Haidari",
+            "name": "Aliuallh",
+            "email": "haidari@gmail.com"
+        },
+        {
+            "id": 9,
+            "last_name": "Ahmadi",
+            "name": "Ali",
+            "email": "ahmadi@gmail.com"
+        },
+        {
+            "id": 10,
+            "last_name": "Sakhizada",
+            "name": "Massoud",
+            "email": "massoud123@gmail.com"
+        },
+        {
+            "id": 11,
+            "last_name": "Zakirberg",
+            "name": "Loupe",
+            "email": "loupe232@gmail.com"
+        },
+        {
+            "id": 12,
+            "last_name": "Hey",
+            "name": "Martinesse",
+            "email": "martinesse1212@gamil.com"
+        },
+        {
+            "id": 13,
+            "last_name": "Shelby",
+            "name": "Tom",
+            "email": "tomass212132@gmail.com"
+        },
+        {
+            "id": 14,
+            "last_name": "Benémare",
+            "name": "Lyase",
+            "email": "lyase2027@gmail.com"
         }
     ],
     "books": [
         {
             "id": 1,
-            "title": "Le Petit Prince",
-            "author": "Antoine de Saint-Exupéry",
-            "category": "Novel",
-            "year": 1943,
-            "available": false
+            "title": "Python3",
+            "author": "JM.Jan",
+            "category": "Programmation",
+            "year": 2005,
+            "available": true
         },
         {
             "id": 2,
-            "title": "1984",
-            "author": "George Orwell",
-            "category": "Science Fiction",
-            "year": 1949,
+            "title": "Java",
+            "author": "ali",
+            "category": "pro",
+            "year": 2012,
             "available": true
         },
         {
-            "id": 3,
-            "title": "Java script",
-            "author": "Antoine de Saint-Exupéry",
-            "category": "Novel",
-            "year": 2000,
+            "id": 5,
+            "title": "Java2",
+            "author": "ali",
+            "category": "programming",
+            "year": 2008,
             "available": true
         },
         {
-            "id": 4,
-            "title": "1984",
-            "author": "George Orwell",
-            "category": "Science Fiction",
+            "id": 6,
+            "title": "java",
+            "author": "kp",
+            "category": "programmation",
+            "year": 2012,
+            "available": true
+        },
+        {
+            "id": 7,
+            "title": "Javascript",
+            "author": "Zitonie",
+            "category": "Web",
+            "year": 2021,
+            "available": true
+        },
+        {
+            "id": 8,
+            "title": "Java",
+            "author": "Zia",
+            "category": "prog",
+            "year": 2022,
+            "available": true
+        },
+        {
+            "id": 9,
+            "title": "POO",
+            "author": "J.Mari",
+            "category": "Programmation",
+            "year": 2021,
+            "available": true
+        },
+        {
+            "id": 11,
+            "title": "Html",
+            "author": "N.Ahmed",
+            "category": "Web",
             "year": 2011,
+            "available": true
+        },
+        {
+            "id": 14,
+            "title": "The moon",
+            "author": "Michel ",
+            "category": "Bed time",
+            "year": 2022,
+            "available": true
+        },
+        {
+            "id": 16,
+            "title": "Python",
+            "author": "Nawedullah",
+            "category": "Programming",
+            "year": 2010,
+            "available": true
+        },
+        {
+            "id": 17,
+            "title": "Interface ",
+            "author": "Nadim",
+            "category": "Prog",
+            "year": 2009,
+            "available": false
+        },
+        {
+            "id": 18,
+            "title": "CSS",
+            "author": "Mahmood",
+            "category": "Web",
+            "year": 2013,
+            "available": true
+        },
+        {
+            "id": 19,
+            "title": "English",
+            "author": "Jaeny ",
+            "category": "Language",
+            "year": 2022,
+            "available": true
+        },
+        {
+            "id": 20,
+            "title": "Data Base",
+            "author": "Karim ",
+            "category": "BBD",
+            "year": 2014,
+            "available": true
+        },
+        {
+            "id": 21,
+            "title": "The sky",
+            "author": "Laila",
+            "category": "Bed time",
+            "year": 2025,
+            "available": true
+        },
+        {
+            "id": 22,
+            "title": "The darkness",
+            "author": "Antony ",
+            "category": "Roman",
+            "year": 2022,
+            "available": false
+        },
+        {
+            "id": 23,
+            "title": "The Mars",
+            "author": "Maryam ",
+            "category": "Mars",
+            "year": 2009,
             "available": true
         }
     ],
     "loans": [
         {
-            "borrowing_date": "2026-10-29T09:57:44.309573",
+            "borrowing_date": "2026-10-29T17:16:01.003246",
+            "return_date": "2026-12-24T09:45:55.836469",
+            "user": 1,
+            "book": 1
+        },
+        {
+            "borrowing_date": "2026-11-01T08:09:17.472437",
+            "return_date": "2026-12-24T09:47:42.886331",
+            "user": 1,
+            "book": 2
+        },
+        {
+            "borrowing_date": "2026-11-01T08:39:40.522363",
             "return_date": null,
             "user": 1,
             "book": 1
+        },
+        {
+            "borrowing_date": "2026-12-21T21:10:49.124928",
+            "return_date": "2026-12-24T09:26:36.958877",
+            "user": 3,
+            "book": 9
+        },
+        {
+            "borrowing_date": "2026-12-21T21:13:40.375617",
+            "return_date": "2026-12-24T09:26:55.765282",
+            "user": 2,
+            "book": 5
+        },
+        {
+            "borrowing_date": "2026-12-22T15:30:22.648451",
+            "return_date": "2026-12-24T09:45:28.240643",
+            "user": 3,
+            "book": 20
+        },
+        {
+            "borrowing_date": "2026-12-22T15:56:46.270873",
+            "return_date": null,
+            "user": 2,
+            "book": 22
+        },
+        {
+            "borrowing_date": "2026-12-22T15:58:05.766361",
+            "return_date": "2026-12-24T10:26:09.743674",
+            "user": 1,
+            "book": 2
+        },
+        {
+            "borrowing_date": "2026-12-24T09:27:09.875035",
+            "return_date": null,
+            "user": 2,
+            "book": 17
+        },
+        {
+            "borrowing_date": "2026-12-24T09:44:24.792681",
+            "return_date": "2026-12-24T09:48:15.586470",
+            "user": 3,
+            "book": 2
+        },
+        {
+            "borrowing_date": "2026-12-24T09:46:59.457163",
+            "return_date": "2026-12-24T10:27:06.676846",
+            "user": 3,
+            "book": 2
+        },
+        {
+            "borrowing_date": "2026-12-24T09:50:11.808370",
+            "return_date": "2026-12-24T10:27:18.295261",
+            "user": 3,
+            "book": 2
         }
     ]
 }

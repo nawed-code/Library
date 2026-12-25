@@ -61,7 +61,10 @@ class User(Person):
             bool: True if the book was successfully returned,
             False otherwise.
         """
-        pass
+        if book in self.__borrowed_book :
+            self.__borrowed_book.remove(book)
+            return True
+        return False 
 
     def to_dict(self) -> dict:
         """

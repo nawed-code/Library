@@ -23,15 +23,16 @@ class LoanTab(QWidget):
         searcheLabel = QLabel("Searche : ")
         self.searcheInput = QLineEdit()
         searcheButton = QPushButton("Searche",self)
+        refreshButton = QPushButton("Refreshe",self)
 
         layout_searche.addWidget(searcheLabel)
         layout_searche.addWidget(self.searcheInput)
         layout_searche.addWidget(searcheButton)
+        layout_searche.addWidget(refreshButton)
 
         #   @@@@@@@@@@@@@@@@@@      buttons     @@@@@@@@@@@@@@@@@@@@@@
         addButton = QPushButton("Borrow Book", self)
         deleteButton = QPushButton("Return Book",self)
-        #updateButton = QPushButton("Update",self)
 
         #   @@@@@@@@@@@@@@@@@@      table     @@@@@@@@@@@@@@@@@@@@@@
         self.table = QTableWidget()
@@ -44,7 +45,7 @@ class LoanTab(QWidget):
 
         layoutH.addWidget(addButton)
         layoutH.addWidget(deleteButton)
-        #layoutH.addWidget(updateButton)
+        
 
         layout_principale.addLayout(layout_searche)
         layout_principale.addLayout(layoutH)
@@ -55,7 +56,8 @@ class LoanTab(QWidget):
         searcheButton.clicked.connect(self.searche_loan)
         addButton.clicked.connect(self.borrow_book)
         deleteButton.clicked.connect(self.return_book)
-        #updateButton.clicked.connect(self.update_book)
+        refreshButton.clicked.connect(self.load_loan)
+        
 
         #           --------------  méthode pour les boutons -------------------
     
